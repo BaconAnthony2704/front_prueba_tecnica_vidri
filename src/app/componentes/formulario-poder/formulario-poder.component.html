@@ -1,0 +1,37 @@
+<p-button label="Nuevo Poder" icon="pi pi-plus" (click)="openNew()"></p-button>
+
+<p-table [value]="powers" dataKey="id" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th>Acciones</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-power>
+    <tr>
+      <td>{{ power.name }}</td>
+      <td>{{ power.description }}</td>
+      <td>
+        <button pButton icon="pi pi-pencil" (click)="selectedPower={...power}; displayDialog=true"></button>
+        <button pButton icon="pi pi-trash" class="p-button-danger" (click)="deletePower(power.id!)"></button>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<p-dialog [(visible)]="displayDialog" header="Poder" [modal]="true" [style]="{width:'400px'}">
+  <div class="p-fluid">
+    <div class="p-field">
+      <label>Nombre</label>
+      <input pInputText [(ngModel)]="selectedPower.name"/>
+    </div>
+    <div class="p-field">
+      <label>Descripción</label>
+      <textarea pInputTextarea [(ngModel)]="selectedPower.description"></textarea>
+    </div>
+  </div>
+  <p-footer>
+    <button pButton label="Guardar" icon="pi pi-check" (click)="savePower()"></button>
+  </p-footer>
+</p-dialog>
